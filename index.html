@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GestureType — STEM Sign Language Translator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--card2:#1b2447;--text:#f5f7ff;--mut:#9aa4c7;--line:#2a3562;--g:linear-gradient(135deg,#7c3aed,#3b82f6)}
+[data-theme=light]{--bg:#f3f5fc;--card:#fff;--card2:#eef1fb;--text:#10162f;--mut:#5a6488;--line:#d9def0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.1rem;animation:rise .35s ease both}
+.card2{background:var(--card2);border-radius:.8rem;padding:.7rem .9rem}
+.btn{border-radius:.7rem;padding:.55rem 1rem;font-weight:600;background:var(--card2);color:var(--text);border:1px solid var(--line);cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px)} .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-p{background:var(--g);border:0;color:#fff}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)} .chip{font-size:.72rem;padding:.15rem .55rem;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.nav a{padding:.45rem .8rem;border-radius:.6rem;color:var(--mut);cursor:pointer;font-weight:600;font-size:.9rem}
+.nav a.on{background:var(--g);color:#fff}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:.4rem 0 calc(.4rem + env(safe-area-inset-bottom));z-index:20}
+.tabbar a{display:flex;flex-direction:column;align-items:center;font-size:.65rem;color:var(--mut);gap:2px;cursor:pointer}
+.tabbar a.on{color:#8b7cff}
+input,textarea,select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:.7rem;padding:.55rem .8rem;width:100%}
+.cam{position:relative;aspect-ratio:4/3;background:#05080f;border-radius:1rem;overflow:hidden}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.bar{height:.5rem;border-radius:99px;background:var(--card2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--g);transition:width .15s}
+.spin{width:2rem;height:2rem;border:3px solid var(--line);border-top-color:#8b7cff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div style="display:flex;height:100vh;align-items:center;justify-content:center"><div class="spin"></div></div></div>
+<script src="loader.js"></script>
+<noscript>GestureType needs JavaScript.</noscript>
+</body>
+</html>
